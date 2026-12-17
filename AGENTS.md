@@ -58,6 +58,8 @@ curl -sS --max-time 5 https://example.com   # must fail
 curl -sS https://api.github.com/zen         # must succeed
 claude --version && codex --version && agy --version && gh --version
 go version && golangci-lint --version
+node -e "require('playwright')"
+sudo /usr/local/bin/init-firewall.sh        # re-run to confirm idempotency
 bwrap --ro-bind / / --unshare-user --unshare-pid true && echo sandbox-ok
 grep Seccomp: /proc/self/status             # 2 means the seccomp filter is active
 ```
@@ -66,4 +68,4 @@ Never report a change as working end to end if only static checks ran.
 
 ## Submodule workflow
 
-This repo is checked out inside a parent project at `.devcontainer/`. Commit and push inside this repo first, then update the submodule pointer in the parent project (`git add .devcontainer`). Never force-push.
+This repo is checked out inside a parent project at `.devcontainer/`. Commit and push inside this repo first, then update the submodule pointer in the parent project (`git add .devcontainer`). Do not commit on behalf of the owner unless asked. Never force-push, and never change the parent project's files as part of a devcontainer change.

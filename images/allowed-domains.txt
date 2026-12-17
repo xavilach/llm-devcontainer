@@ -11,7 +11,8 @@ ghcr.io
 
 # --- GitHub Actions run logs (gh run view --log, gh api .../logs) ---
 # One per log storage account. They share Azure addresses with other tenants, so allowing them
-# also reaches those addresses (accepted widening so failed CI runs can be read from the container).
+# also reaches those addresses: an accepted widening, approved by the owner on 2026-10-27 so
+# that a failed CI run can be read from the container.
 productionresultssa0.blob.core.windows.net
 productionresultssa1.blob.core.windows.net
 productionresultssa2.blob.core.windows.net

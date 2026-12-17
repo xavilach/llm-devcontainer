@@ -1,6 +1,6 @@
 # Working guidelines
 
-Situational guidelines distilled from experience. They are not a mandatory pipeline. Skip anything that costs more than the task itself.
+Situational guidelines. They are not a mandatory pipeline. Skip anything that costs more than the task itself.
 
 To use these in a project, mention them in your prompt or add one line to the project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`:
 

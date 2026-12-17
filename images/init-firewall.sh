@@ -11,7 +11,11 @@ host_net=""
 fail_closed() {
     local rc=$?
     if [[ "$applied" -ne 1 ]]; then
-        echo "ERROR: firewall setup aborted; applying default-deny rules (loopback and host network kept)." >&2
+        if [[ -n "$host_net" ]]; then
+            echo "ERROR: firewall setup aborted; applying default-deny rules (loopback and host network kept)." >&2
+        else
+            echo "ERROR: firewall setup aborted; applying default-deny rules (loopback kept)." >&2
+        fi
         iptables -F 2>/dev/null || true
         iptables -X 2>/dev/null || true
         iptables -A INPUT  -i lo -j ACCEPT 2>/dev/null || true
@@ -64,7 +68,7 @@ for cidr in $(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | grep -v ':');
 done
 
 # Resolve every allowlisted hostname.
-while read -r domain; do
+while IFS= read -r domain || [[ -n "$domain" ]]; do
     [[ -z "$domain" || "$domain" == \#* ]] && continue
     ips=$(dig +short A "$domain" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' || true)
     if [[ -z "$ips" ]]; then
@@ -92,8 +96,8 @@ iptables -P INPUT DROP; iptables -P FORWARD DROP; iptables -P OUTPUT DROP
 
 # Block IPv6 entirely so it cannot bypass the IPv4 allowlist.
 ip6tables -F; ip6tables -X
-ip6tables -P INPUT DROP; ip6tables -P FORWARD DROP; ip6tables -P OUTPUT DROP
 ip6tables -A INPUT -i lo -j ACCEPT; ip6tables -A OUTPUT -o lo -j ACCEPT
+ip6tables -P INPUT DROP; ip6tables -P FORWARD DROP; ip6tables -P OUTPUT DROP
 
 # Verify: an arbitrary site must be blocked, GitHub must work.
 if curl -fsS --max-time 5 https://example.com >/dev/null 2>&1; then

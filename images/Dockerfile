@@ -86,6 +86,7 @@ RUN printf '%s\n' \
     'if [ -f /etc/profile.d/modern-cli.sh ]; then' \
     '  . /etc/profile.d/modern-cli.sh' \
     'fi' \
+    'PROMPT_COMMAND="${PROMPT_COMMAND%"${PROMPT_COMMAND##*[![:space:];]}"}"' \
     'PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND; }history -a"' >> /home/node/.bashrc
 
 # 15 — Go toolchain from go.dev (official tarball for the build architecture).
@@ -102,6 +103,7 @@ ENV GOROOT=/usr/local/go \
 
 # 16 — golangci-lint: Go meta-linter (bundles staticcheck, govet, errcheck, and others).
 # The official installer verifies the binary checksum against the release manifest.
+# Pin with a `v`-prefixed tag (for example `v2.16.0`), or leave as `latest`.
 ARG GOLANGCI_LINT_VERSION=latest
 RUN curl -fsSL -o /tmp/golangci-lint-install.sh https://golangci-lint.run/install.sh \
     && if [ "${GOLANGCI_LINT_VERSION}" = "latest" ]; then \

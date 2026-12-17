@@ -69,13 +69,13 @@ Logins persist in named Docker volumes. No SSH keys, SSH-agent forwarding, or ho
 | `llm-git-config` | `/home/node/.config/git` | Git config and credential helper |
 | `llm-bash-history` | `/commandhistory` | Persistent Bash history |
 | `llm-vscode-extensions` | `/home/node/.vscode-server/extensions` | VS Code extensions |
-| `llm-go-cache` | `/home/node/go` | Go module and build cache (`GOPATH`) |
+| `llm-go-cache` | `/home/node/go` | Go module cache and binaries (`GOPATH`) |
 
 `llm-gemini-config` keeps its original name so existing logins survive rebuilds; `agy` stores its state under `/home/node/.gemini/antigravity-cli` and `/home/node/.gemini/config`.
 
 `fix-volume-perms.sh` fixes volume ownership on startup only when a mount point is not owned by `node:node`. Do not remove the volumes when rebuilding.
 
-Tool versions can be pinned through `build.args` in `devcontainer.json`: `CLAUDE_CODE_VERSION`, `CODEX_VERSION`, `GO_VERSION`, `GOLANGCI_LINT_VERSION`, and `PLAYWRIGHT_VERSION`. The official `agy` installer always fetches the latest release (it has no version flag), so rebuild with `--no-cache` to update `agy`.
+Tool versions can be pinned through `build.args` in `devcontainer.json`: `CLAUDE_CODE_VERSION`, `CODEX_VERSION`, `GO_VERSION`, `GOLANGCI_LINT_VERSION` (use a `v` prefix, such as `v2.16.0`), and `PLAYWRIGHT_VERSION`. The official `agy` installer always fetches the latest release (it has no version flag), so rebuild with `--no-cache` to update `agy`.
 
 ## 4. Updates
 
@@ -90,6 +90,16 @@ git commit -m 'Update devcontainer submodule'
 ```
 
 Rebuild the container after changing its image or configuration. Concurrent containers share the named volumes above, so simultaneous writes to CLI config or credentials can conflict.
+
+**Upgrading from an older version with bundled skills.** Previous versions installed workflow skills (including `/delegate`) into the CLI volumes. Removing `install-skills.sh` leaves those files behind. Run this once inside the container to remove only the skills previously installed by this repo (hand-added skills stay intact):
+
+```bash
+for d in "$CLAUDE_CONFIG_DIR/skills" "$CODEX_HOME/skills" "$HOME/.gemini/skills" "$HOME/.gemini/config/skills"; do
+  [ -f "$d/.llm-devcontainer-skills" ] || continue
+  while IFS= read -r s; do [ -n "$s" ] && rm -rf -- "$d/$s"; done < "$d/.llm-devcontainer-skills"
+  rm -f -- "$d/.llm-devcontainer-skills"
+done
+```
 
 ## 5. Security and isolation
 
