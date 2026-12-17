@@ -105,6 +105,10 @@ Rebuild the container after changing its image or configuration. Concurrent cont
 - **Web testing:** Playwright with Chromium installed in `/opt/ms-playwright` (`NODE_PATH=/usr/local/lib/node_modules`).
 - **Terminal tools:** `rg`, `fd`, `bat`, `fzf`, `tree`, `jq`. Interactive Bash aliases `grep` to `rg`, `find` to `fd`, and `cat` to `bat --paging=never`. Use `command grep`, `command find`, and `command cat` for the originals. Scripts do not load these aliases.
 
-## 7. Working on this devcontainer
+## 7. Working guidelines (optional)
+
+Optional, situational guidelines for planning, building, debugging, and verifying work live in [GUIDELINES.md](GUIDELINES.md). There is no mandatory pipeline; reference it in a prompt or add `Read .devcontainer/GUIDELINES.md` to a project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` when you want it.
+
+## 8. Working on this devcontainer
 
 Conventions, security rules, and validation commands are in [AGENTS.md](AGENTS.md) (`CLAUDE.md` and `GEMINI.md` point there).

@@ -13,6 +13,7 @@ This repository is a shared devcontainer consumed as the `.devcontainer` Git sub
 | `images/allowed-domains.txt` | Hostnames the firewall allows. Copied to `/etc/firewall-allowed-domains.txt`. |
 | `images/fix-volume-perms.sh` | Re-owns named-volume mount points to `node:node` when needed, run as root on every start. |
 | `README.md` | Human-facing setup, volumes, security notes, and tool list. |
+| `GUIDELINES.md` | Optional, situational working guidelines projects can reference in their own instructions or prompts. |
 | `AGENTS.md` | This file (`CLAUDE.md` and `GEMINI.md` point here). |
 
 ## Conventions
