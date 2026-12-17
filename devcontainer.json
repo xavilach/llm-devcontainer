@@ -6,9 +6,8 @@
     "args": {
       "CLAUDE_CODE_VERSION": "latest",
       "CODEX_VERSION": "latest",
-      "GEMINI_CLI_VERSION": "latest",
       "GO_VERSION": "1.27.3",
-      "STATICCHECK_VERSION": "latest",
+      "GOLANGCI_LINT_VERSION": "latest",
       "PLAYWRIGHT_VERSION": "latest"
     }
   },
@@ -42,7 +41,6 @@
       "extensions": [
         "anthropic.claude-code",
         "openai.chatgpt",
-        "Google.geminicodeassist",
         "Google.google-antigravity",
         "eamodio.gitlens",
         "golang.go"
@@ -52,5 +50,5 @@
       }
     }
   },
-  "postStartCommand": "sudo /usr/local/bin/fix-volume-perms.sh && sudo /usr/local/bin/init-firewall.sh && (/usr/local/bin/init-workspace.sh || true) && (/usr/local/bin/install-skills.sh || true)"
+  "postStartCommand": "sudo /usr/local/bin/fix-volume-perms.sh && sudo /usr/local/bin/init-firewall.sh"
 }
