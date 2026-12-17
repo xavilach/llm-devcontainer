@@ -36,9 +36,10 @@ Read `.devcontainer/GUIDELINES.md` for general working guidelines.
 
 ## Before calling it done
 
-- Run the real checks (tests, linter, formatter, build for the target platform). Never claim a change works if you only ran static checks; state clearly what could not be verified.
-- Check the real artifact when possible (run the binary, call the endpoint, or open a screenshot with Playwright for UI changes).
+- Verify every change before finishing. Prefer cheap, deterministic checks first: unit tests, linter, formatter, coverage (such as `go test -cover` or `gcov`), and building for the target platform.
+- When an automated harness is unavailable or cannot cover the behavior, check the real artifact (run the binary, call the endpoint, or open a screenshot with Playwright for UI changes) and ask a separate agent or fresh subagent to review the diff against the original request.
 - Review your diff twice: once against the original request (nothing missing, nothing unrequested) and once for correctness and repository conventions.
+- Never claim a change works if you only ran static checks or a review; state clearly what was verified and what was not.
 
 ## Stopping mid-task
 
