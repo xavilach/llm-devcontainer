@@ -155,7 +155,16 @@ RUN --mount=type=cache,target=/root/.npm \
 RUN --mount=type=cache,target=/root/.npm \
     npm install --global @google/gemini-cli@${GEMINI_CLI_VERSION}
 
-# 24 — Drop privileges and set the working directory.
+# 24 — Google Antigravity CLI (`agy`).
+# Downloaded to disk first so curl failures aren't masked by /bin/sh lacking pipefail.
+# Installed directly into /usr/local/bin with auto-updates disabled so the image stays immutable.
+ENV AGY_CLI_DISABLE_AUTO_UPDATE=true
+RUN curl -fsSL -o /tmp/agy-install.sh https://antigravity.google/cli/install.sh \
+    && bash /tmp/agy-install.sh --dir /usr/local/bin \
+    && rm -f /tmp/agy-install.sh \
+    && chmod 0755 /usr/local/bin/agy
+
+# 25 — Drop privileges and set the working directory.
 USER node
 WORKDIR /workspace
 CMD ["sleep", "infinity"]

@@ -270,9 +270,10 @@ Do not push, do not touch other branches, and do not print secrets."
 
 margs=(); [ -n "$model" ] && margs=(--model "$model")
 cd "$workdir" || die 10 "cannot enter $workdir"
-# The git and GitHub logins are masked from the Claude and Gemini processes: no token variables, an
-# empty global git config and an empty gh config directory, so a stray push has no credentials.
-# Anything that can read the files by path (a test command, for example) is not stopped by this.
+# The git and GitHub logins are masked from the Claude, Gemini and Antigravity processes: no token
+# variables, an empty global git config and an empty gh config directory, so a stray push has no
+# credentials. Anything that can read the files by path (a test command, for example) is not stopped
+# by this.
 mask=(env -u GH_TOKEN -u GITHUB_TOKEN GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GH_CONFIG_DIR="$home/gh")
 
 case $cli in
@@ -310,6 +311,14 @@ case $cli in
   gemini)
     ap=plan; [ "$mode" = write ] && ap=auto_edit
     timeout -k 30 "$timeout_s" "${mask[@]}" gemini -p "$prompt" "${margs[@]}" --approval-mode "$ap" > "$out" 2> "$dir/stderr.log" < /dev/null
+    rc=$? ;;
+  agy)
+    # Headless mode (-p) writes text to stdout and diagnostics to stderr, exiting non-zero if
+    # unauthenticated or if --model is unknown. --mode=plan uses read-only tools and presents an
+    # outline; --mode=accept-edits auto-applies file edits. Shell commands are governed by
+    # settings.json permissions rather than a flag like Claude's --disallowedTools.
+    agymode=plan; [ "$mode" = write ] && agymode=accept-edits
+    timeout -k 30 "$timeout_s" "${mask[@]}" agy -p "$prompt" "${margs[@]}" --mode="$agymode" > "$out" 2> "$dir/stderr.log" < /dev/null
     rc=$? ;;
   *) die 2 "unsupported cli '$cli' in $CONF" ;;
 esac

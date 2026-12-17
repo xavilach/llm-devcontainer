@@ -50,12 +50,20 @@ api.openai.com
 auth.openai.com
 chatgpt.com
 
-# --- Google / Gemini ---
+# --- Google / Gemini & Antigravity ---
 generativelanguage.googleapis.com
 aiplatform.googleapis.com
 oauth2.googleapis.com
 accounts.google.com
 cloudcode-pa.googleapis.com
+daily-cloudcode-pa.googleapis.com
+aicode.googleapis.com
+antigravity.google
+www.googleapis.com
+cloudresourcemanager.googleapis.com
+# Omitted intentionally to keep the allowlist narrow (auto-update is disabled via AGY_CLI_DISABLE_AUTO_UPDATE):
+# storage.googleapis.com, edgedl.me.gvt1.com, antigravity-cli-auto-updater-974169037036.us-central1.run.app.
+# Enterprise/BYOID accounts also need businessaicode.googleapis.com (and auth.cloud.google / sts.googleapis.com for WIF).
 
 # --- Other LLM APIs ---
 openrouter.ai

@@ -4,7 +4,7 @@
 set -uo pipefail
 
 SRC=${SKILLS_SRC:-/usr/local/share/agent-skills}
-TARGETS=("$CLAUDE_CONFIG_DIR/skills" "$CODEX_HOME/skills" "$HOME/.gemini/skills")
+TARGETS=("$CLAUDE_CONFIG_DIR/skills" "$CODEX_HOME/skills" "$HOME/.gemini/skills" "$HOME/.gemini/config/skills")
 MANIFEST=.llm-devcontainer-skills
 
 work=$(mktemp -d)

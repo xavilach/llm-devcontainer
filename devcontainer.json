@@ -43,6 +43,7 @@
         "anthropic.claude-code",
         "openai.chatgpt",
         "Google.geminicodeassist",
+        "Google.google-antigravity",
         "eamodio.gitlens",
         "golang.go"
       ],
